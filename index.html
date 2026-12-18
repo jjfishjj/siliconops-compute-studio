@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b10">
+  <meta name="description" content="SiliconOps Compute Studio：探索 GPU、CPU、記憶體、互連、功耗與軟體如何共同決定 AI 系統效能。">
+  <title>SiliconOps — Compute Studio</title>
+  <style>
+    :root{--bg:#080b10;--panel:#10151d;--panel2:#141b24;--line:#27313d;--muted:#91a0af;--text:#f1f5f8;--lime:#b5f36d;--lime2:#8fcd4d;--cyan:#6ed9ed;--orange:#ffb46b;--pink:#fd8e91;--mono:'DM Mono',ui-monospace,monospace;--sans:system-ui,'Noto Sans TC','Microsoft JhengHei',sans-serif;--radius:18px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 88% -12%,rgba(91,120,70,.14),transparent 33%),var(--bg);color:var(--text);font-family:var(--sans);line-height:1.55}a{color:inherit}button,input{font:inherit}.wrap{max-width:1240px;margin:auto;padding:0 28px}.mono{font-family:var(--mono);letter-spacing:.03em}.eyebrow{font:500 11px var(--mono);letter-spacing:.16em;color:var(--lime);text-transform:uppercase}.site-header{height:76px;border-bottom:1px solid rgba(159,177,195,.12);display:flex;align-items:center}.nav{display:flex;justify-content:space-between;align-items:center;width:100%}.brand{display:flex;gap:12px;align-items:center;text-decoration:none}.brand-mark{width:30px;height:30px;border:1px solid var(--lime);border-radius:9px;display:grid;place-items:center;color:var(--lime);font:700 18px var(--mono)}.brand-name{font-weight:800;font-size:14px;letter-spacing:.04em}.brand-name small{font:400 10px var(--mono);color:var(--muted);margin-left:9px;letter-spacing:.1em}.nav-links{display:flex;gap:25px;color:#a8b2bd;font-size:12px}.nav-links a{text-decoration:none}.nav-links a:hover{color:var(--lime)}.local-tag{border:1px solid #37434d;border-radius:99px;padding:7px 11px;color:#b8c5d0;font:10px var(--mono);letter-spacing:.05em}.hero{padding:75px 0 44px;display:grid;grid-template-columns:1.03fr .97fr;gap:54px;align-items:center}.hero h1{font-size:clamp(36px,5.2vw,64px);letter-spacing:-.06em;line-height:1.12;margin:18px 0 19px;max-width:670px}.hero h1 span{color:var(--lime)}.hero-copy{max-width:550px;color:#abb7c3;font-size:15px;line-height:1.9}.hero-meta{display:flex;gap:22px;margin-top:29px;color:#8e9ba8;font:10px var(--mono);text-transform:uppercase;letter-spacing:.08em}.hero-meta span:before{content:'●';font-size:8px;color:var(--lime);margin-right:8px}.hero-art{position:relative;min-height:345px;border:1px solid #28333e;border-radius:20px;background:linear-gradient(145deg,#111922,#090d12);overflow:hidden;display:flex;align-items:center;justify-content:center}.hero-art:before{content:'';position:absolute;width:290px;height:290px;border-radius:50%;background:rgba(150,219,92,.1);filter:blur(45px);top:8%;right:8%}.hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.77;mask-image:linear-gradient(90deg,transparent 1%,#000 22%,#000 90%,transparent);transition:opacity .3s}.hero-art:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,8,12,.83),transparent 65%),linear-gradient(90deg,rgba(7,10,15,.2),transparent 55%)}.art-caption{position:absolute;z-index:2;left:24px;bottom:22px}.art-caption strong{display:block;font-size:13px}.art-caption small{color:#a6b1bd;font:10px var(--mono)}.art-label{position:absolute;z-index:2;right:18px;top:18px;border:1px solid rgba(214,239,193,.25);background:#0e1516b8;padding:8px 10px;border-radius:8px;color:#d6ecc5;font:10px var(--mono)}.hero-index{position:absolute;z-index:2;right:23px;bottom:22px;color:#c4f288;font:10px var(--mono);text-align:right}.section{padding:69px 0;border-top:1px solid rgba(159,177,195,.12)}.section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:29px}.section-head h2{font-size:clamp(25px,3.2vw,38px);line-height:1.25;letter-spacing:-.045em;margin:9px 0 0}.section-head p{max-width:450px;color:var(--muted);font-size:13px;margin:0}.system-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:17px}.system-card,.lab,.criteria-card,.pain-card,.sources-box{background:linear-gradient(145deg,rgba(21,29,39,.96),rgba(13,18,25,.96));border:1px solid var(--line);border-radius:var(--radius)}.system-card{overflow:hidden}.system-card figure{margin:0;height:264px;position:relative;background:#0a0d12;overflow:hidden}.system-card figure img{width:100%;height:100%;object-fit:cover;display:block;opacity:.8;transition:opacity .25s,transform .45s}.system-card:hover figure img{transform:scale(1.025)}.system-card figure:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#10151d 0%,transparent 50%)}.model-label{position:absolute;z-index:1;top:18px;left:20px;padding:6px 9px;background:#0b1119d9;border:1px solid #46533d;border-radius:7px;color:var(--lime);font:10px var(--mono)}.system-info{padding:0 23px 22px;margin-top:-16px;position:relative;z-index:1}.system-title-row{display:flex;justify-content:space-between;align-items:start;gap:12px}.system-title-row h3{margin:0;font-size:21px;letter-spacing:-.04em}.system-title-row p{margin:5px 0 0;color:var(--muted);font-size:11px}.source-inline{font:10px var(--mono);color:#8696a4;text-decoration:none}.source-inline:hover{color:var(--lime)}.spec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:20px}.spec{border:1px solid #2b3540;border-radius:11px;background:#111821;padding:12px 12px 11px;min-height:78px}.spec b{font-size:18px;display:block;letter-spacing:-.03em}.spec small{font:10px var(--mono);color:#94a3b0;display:block;margin-top:4px}.system-foot{border-top:1px solid #29333e;margin-top:16px;padding-top:13px;color:#aab5c0;font-size:11px;line-height:1.7}.system-foot strong{color:#e1e7eb;font-weight:600}.lab{padding:23px}.lab-top{display:flex;justify-content:space-between;align-items:start;gap:16px}.lab-top h3{font-size:19px;margin:3px 0}.lab-top p{font-size:11px;color:var(--muted);margin:5px 0 0}.live-dot{font:10px var(--mono);color:var(--lime);white-space:nowrap}.live-dot:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime);margin-right:8px}.system-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 16px}.switch-btn,.workload-btn{border:1px solid #303c47;background:#0d131a;color:#aebac4;border-radius:10px;cursor:pointer;transition:.2s}.switch-btn{padding:11px;text-align:left}.switch-btn strong{display:block;font-size:12px}.switch-btn small{display:block;color:#8593a1;font:9px var(--mono);margin-top:3px}.switch-btn.active{border-color:#84ae56;background:linear-gradient(135deg,rgba(181,243,109,.12),rgba(181,243,109,.03));color:#e9f7db}.workload-label{font:10px var(--mono);letter-spacing:.1em;color:#a9b6c1;margin:15px 0 9px}.workloads{display:flex;flex-wrap:wrap;gap:7px}.workload-btn{padding:7px 10px;font-size:10px}.workload-btn.active{border-color:#547f87;background:rgba(110,217,237,.1);color:#b9f1f7}.slider-head{display:flex;justify-content:space-between;align-items:center;margin:18px 0 4px}.slider-head label{font-size:11px;color:#dce3e8}.slider-head output{font:12px var(--mono);color:var(--lime)}input[type=range]{width:100%;accent-color:var(--lime);height:4px;cursor:pointer;margin:9px 0}.range-ends{display:flex;justify-content:space-between;color:#8795a2;font:9px var(--mono)}.allocation{margin:18px 0 14px;border:1px solid #2d3843;border-radius:12px;padding:12px 13px;background:#0d1319}.alloc-label{display:flex;justify-content:space-between;font:10px var(--mono);margin-bottom:10px}.alloc-track{display:flex;height:12px;border-radius:20px;overflow:hidden;background:#242d36}.alloc-cpu{background:linear-gradient(90deg,#55b6c7,#77d7e8);width:35%;transition:width .25s}.alloc-gpu{background:linear-gradient(90deg,#8bbb53,#c2f477);flex:1;transition:width .25s}.alloc-legend{display:flex;justify-content:space-between;color:#a9b5bf;font-size:10px;margin-top:8px}.alloc-legend span:first-child:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cyan);margin-right:7px}.alloc-legend span:last-child:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lime);margin-right:7px}.insight{min-height:89px;border-left:2px solid var(--lime);background:rgba(181,243,109,.055);padding:11px 13px;border-radius:0 10px 10px 0}.insight .tag{font:9px var(--mono);color:var(--lime);letter-spacing:.1em}.insight p{margin:5px 0 0;color:#c1cbd4;font-size:11px;line-height:1.7}.model-note{margin:13px 0 0;color:#788694;font-size:9px;line-height:1.65}.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.criteria-card{padding:20px;min-height:170px}.card-num{font:10px var(--mono);color:var(--lime)}.criteria-card h3{font-size:15px;margin:12px 0 7px}.criteria-card p{color:#a1aeb9;font-size:11px;line-height:1.75;margin:0}.criteria-card .mini{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.pill{border:1px solid #2c3742;border-radius:99px;padding:4px 7px;color:#9eabb7;font:9px var(--mono)}.build-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}.build-card{border:1px solid var(--line);background:#111720;border-radius:var(--radius);padding:20px}.build-head{display:flex;justify-content:space-between;align-items:center}.build-head h3{font-size:16px;margin:0}.build-head span{color:var(--lime);font:10px var(--mono)}.build-card>p{font-size:11px;color:#aab6c0;line-height:1.75}.build-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:11px}.build-list li{display:grid;grid-template-columns:23px 1fr;gap:9px;color:#c3cdd5;font-size:11px;line-height:1.65}.build-list i{font-style:normal;color:var(--lime);font:11px var(--mono);padding-top:2px}.build-list b{color:#edf3f6;font-weight:600}.bottleneck-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.pain-card{padding:22px}.pain-card.tech{border-top:2px solid var(--cyan)}.pain-card.market{border-top:2px solid var(--orange)}.pain-card h3{margin:0 0 6px;font-size:17px}.pain-card .sub{font-size:10px;color:#94a0ab;margin:0 0 17px}.pain-item{padding:13px 0;border-top:1px solid #2a343e;display:grid;grid-template-columns:120px 1fr;gap:13px}.pain-item b{font-size:11px;color:#e6edf1}.pain-item p{margin:0;font-size:10px;color:#a6b1bc;line-height:1.75}.pain-item a{color:#c4e99d;text-decoration:none}.pain-item a:hover{text-decoration:underline}.sources-box{padding:20px 22px}.source-list{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.source-item{padding:12px 0;border-top:1px solid #29333d;display:flex;justify-content:space-between;gap:13px;align-items:start}.source-item a{font-size:10px;color:#c9d4dc;text-decoration:none;line-height:1.6}.source-item a:hover{color:var(--lime)}.source-item time{color:#8695a2;white-space:nowrap;font:9px var(--mono);padding-top:2px}.source-note{color:#7f8d9a;font-size:9px;margin-top:14px;line-height:1.7}.footer{border-top:1px solid rgba(159,177,195,.12);padding:21px 0 30px;color:#778592;font:9px var(--mono);display:flex;justify-content:space-between;gap:20px}.footer a{color:#9baaaf;text-decoration:none}.smallcaps{font:9px var(--mono);letter-spacing:.12em;color:#8997a4}
+    @media(max-width:900px){.hero{gap:25px;grid-template-columns:1fr}.hero-art{min-height:300px}.system-grid{grid-template-columns:1fr}.system-card figure{height:300px}.section-head{align-items:start;flex-direction:column}.section-head p{max-width:700px}.why-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:620px){.wrap{padding:0 17px}.site-header{height:64px}.nav-links{display:none}.hero{padding:50px 0 33px}.hero h1{font-size:39px}.hero-copy{font-size:13px}.hero-meta{gap:12px;font-size:9px}.hero-art{min-height:230px}.section{padding:50px 0}.system-card figure{height:230px}.spec-grid{grid-template-columns:repeat(2,1fr)}.lab{padding:18px}.why-grid,.build-row,.bottleneck-grid,.source-list{grid-template-columns:1fr}.criteria-card{min-height:unset}.pain-item{grid-template-columns:95px 1fr}.footer{flex-direction:column}.source-item time{font-size:8px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="SiliconOps Compute Studio 首頁"><span class="brand-mark">S</span><span class="brand-name">SILICONOPS<small>COMPUTE STUDIO</small></span></a>
+      <nav class="nav-links" aria-label="主要導覽"><a href="#systems">系統</a><a href="#lab">資源配置</a><a href="#bottlenecks">痛點地圖</a><a href="#sources">資料來源</a></nav>
+      <span class="local-tag">LOCAL PREVIEW · 2026</span>
+    </div>
+  </header>
+  <main id="top">
+    <section class="wrap hero">
+      <div>
+        <div class="eyebrow">SiliconOps / Field guide 01</div>
+        <h1>算力不是堆滿 GPU。<br><span>是把資料送對地方。</span></h1>
+        <p class="hero-copy">好 CPU、好 GPU 沒有脫離工作負載的單一答案。真正的系統設計，要讓運算、記憶體、互連、電力、散熱與軟體一起平衡。</p>
+        <div class="hero-meta"><span>CPU × GPU</span><span>System design</span><span>Interactive lab</span></div>
+      </div>
+      <div class="hero-art" aria-label="NVIDIA Vera Rubin NVL72 系統圖片">
+        <img id="heroImage" src="assets/vera-rubin-nvl72.jpg" alt="NVIDIA Vera Rubin NVL72 rack-scale AI system">
+        <div class="art-label" id="heroBadge">72 GPU / 36 CPU</div>
+        <div class="art-caption"><strong id="heroCaption">Vera Rubin NVL72</strong><small>RACK-SCALE AI SYSTEM</small></div>
+        <div class="hero-index">01 — TWO SCALES<br>ONE DESIGN QUESTION</div>
+      </div>
+    </section>
+
+    <section class="section" id="systems">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">01 / Reference systems</div><h2>從一張桌面，到一整座機櫃</h2></div><p>兩個系統的尺度不同，但設計原則相同：別只看峰值 FLOPS，還要看資料能否準時到達運算單元。</p></div>
+        <div class="system-grid">
+          <article class="system-card">
+            <figure><span class="model-label" id="systemLabel">RACK-SCALE / 227 kW CLASS</span><img id="systemImage" src="assets/vera-rubin-nvl72.jpg" alt="NVIDIA Vera Rubin NVL72 官方產品圖"></figure>
+            <div class="system-info">
+              <div class="system-title-row"><div><h3 id="systemTitle">NVIDIA Vera Rubin NVL72</h3><p id="systemSub">整櫃級 AI 工廠建構單元</p></div><a class="source-inline" id="systemSource" href="https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/" target="_blank" rel="noreferrer">官方規格 ↗</a></div>
+              <div class="spec-grid" id="specGrid"></div>
+              <div class="system-foot" id="systemFoot"></div>
+            </div>
+          </article>
+          <aside class="lab" id="lab">
+            <div class="lab-top"><div><div class="eyebrow">02 / Resource sandbox</div><h3>調整資源優先度</h3><p>理解 CPU、GPU 之間的工作負載取捨</p></div><span class="live-dot">INTERACTIVE</span></div>
+            <div class="system-switch" role="group" aria-label="選擇系統情境">
+              <button class="switch-btn active" data-system="vera" aria-pressed="true"><strong>Vera Rubin NVL72</strong><small>RACK-SCALE</small></button>
+              <button class="switch-btn" data-system="spark" aria-pressed="false"><strong>DGX Spark</strong><small>DESKTOP AI</small></button>
+            </div>
+            <div class="workload-label">STEP 01 — 選擇工作負載</div>
+            <div class="workloads" role="group" aria-label="選擇工作負載">
+              <button class="workload-btn active" data-workload="training" aria-pressed="true">模型訓練</button>
+              <button class="workload-btn" data-workload="inference" aria-pressed="false">互動推論</button>
+              <button class="workload-btn" data-workload="prep" aria-pressed="false">資料前處理</button>
+            </div>
+            <div class="slider-head"><label for="cpuSlider">STEP 02 — CPU 資源優先度</label><output id="cpuOutput" for="cpuSlider">35%</output></div>
+            <input id="cpuSlider" type="range" min="10" max="90" value="35" step="5" aria-label="CPU 資源優先度百分比">
+            <div class="range-ends"><span>GPU 優先</span><span>CPU 優先</span></div>
+            <div class="allocation" aria-live="polite"><div class="alloc-label"><span>示意資源池 / 100 點</span><span id="shareText">CPU 35 / GPU 65</span></div><div class="alloc-track"><div class="alloc-cpu" id="cpuBar"></div><div class="alloc-gpu" id="gpuBar"></div></div><div class="alloc-legend"><span>CPU <b id="cpuPct">35%</b></span><span>GPU <b id="gpuPct">65%</b></span></div></div>
+            <div class="insight"><span class="tag" id="insightTag">BALANCE ZONE · TEACHING MODEL</span><p id="insightText"></p></div>
+            <p class="model-note">這是教學示意模型：100 點、工作負載目標比例與提示均非真實硬體規格，也不是效能模擬。實務分配需依 profiler、排程器、模型切分與量測結果調整；滑桿不是瓦數控制。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="good-chip">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">03 / What makes a good chip?</div><h2>好晶片，先問「好在哪個工作」</h2></div><p>同一顆處理器可以在一種任務很強、在另一種任務卻被記憶體、資料搬運或軟體拖住。</p></div>
+        <div class="why-grid">
+          <article class="criteria-card"><span class="card-num">01 — THROUGHPUT</span><h3>吞吐量：總量與效率</h3><p>訓練關心 tokens/s、samples/s 與叢集擴展效率；推論還要看每瓦 tokens、批次大小與服務成本。峰值運算量不等於持續吞吐。</p><div class="mini"><span class="pill">Sustained work</span><span class="pill">Utilization</span></div></article>
+          <article class="criteria-card"><span class="card-num">02 — LATENCY</span><h3>延遲：回應要多快</h3><p>互動式推論重視首 token、尾延遲與併發；小批次任務可能更受 CPU 排程、記憶體存取或網路往返影響。</p><div class="mini"><span class="pill">TTFT</span><span class="pill">P95 / P99</span></div></article>
+          <article class="criteria-card"><span class="card-num">03 — MEMORY</span><h3>記憶體：放得下，也讀得快</h3><p>容量決定模型、KV cache 與資料能否常駐；頻寬決定運算單元能否持續取料。容量、頻寬、延遲與拓樸要一起看。</p><div class="mini"><span class="pill">Capacity</span><span class="pill">Bandwidth</span><span class="pill">Locality</span></div></article>
+          <article class="criteria-card"><span class="card-num">04 — INTERCONNECT</span><h3>互連：多卡真的能合作嗎</h3><p>模型切分與集體通訊會放大互連延遲、頻寬、拓樸及壅塞的影響。擴大 GPU 數量時，網路與儲存不能成為餵不飽算力的瓶頸。</p><div class="mini"><span class="pill">NVLink</span><span class="pill">NIC / fabric</span><span class="pill">Storage I/O</span></div></article>
+          <article class="criteria-card"><span class="card-num">05 — POWER & THERMALS</span><h3>功耗與散熱：能穩定跑多久</h3><p>實際設計要看機櫃功率、供電冗餘、液冷能力、熱密度與場址電力。可持續功率限制峰值之外的真實效能。</p><div class="mini"><span class="pill">Power envelope</span><span class="pill">Cooling</span></div></article>
+          <article class="criteria-card"><span class="card-num">06 — SOFTWARE</span><h3>軟體：硬體能否被用滿</h3><p>編譯器、核心程式、驅動、通訊函式庫、框架支援、觀測與故障恢復，決定晶片規格能否轉成可交付的服務。</p><div class="mini"><span class="pill">Compiler</span><span class="pill">Kernels</span><span class="pill">Operations</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="build">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">04 / System assembly</div><h2>兩種建構方式，兩種工程問題</h2></div><p>把處理器看成系統的一部分：板級與機櫃設計，必須同時處理電源、冷卻、網路、儲存、韌體與維運。</p></div>
+        <div class="build-row">
+          <article class="build-card"><div class="build-head"><h3>Vera Rubin NVL72｜機櫃級</h3><span>72 GPU + 36 CPU</span></div><p>從計算托盤一路擴大到 rack-scale fabric，是 AI 工廠的高密度建構情境。</p><ul class="build-list"><li><i>01</i><span><b>運算底座：</b>36 顆 Vera CPU 與 72 顆 Rubin GPU 組成 NVL72；GPU 間透過 NVLink 6 全櫃互連。</span></li><li><i>02</i><span><b>資料通道：</b>ConnectX-9 SuperNIC、BlueField-4 DPU、交換器與儲存路徑要按工作負載一起規劃。</span></li><li><i>03</i><span><b>機電設施：</b>液冷；參考架構列機櫃最高 227 kW TDP。供電、配電、散熱與服務空間是建置前置條件。</span></li><li><i>04</i><span><b>軟體整合：</b>映像檔、驅動、編排、監控、韌性與 OEM 維運流程，決定整櫃能否穩定交付。</span></li></ul></article>
+          <article class="build-card"><div class="build-head"><h3>DGX Spark｜桌面級</h3><span>GB10 / PERSONAL AI</span></div><p>單機整合型平台，適合在桌面上做本地 AI 開發、原型驗證與代理工作負載。</p><ul class="build-list"><li><i>01</i><span><b>運算底座：</b>GB10 Grace Blackwell Superchip，20 核 Arm CPU 與 Blackwell GPU。</span></li><li><i>02</i><span><b>共享記憶體：</b>最高 128 GB coherent unified memory、273 GB/s 頻寬；官方標示最高 1 PFLOP FP4。</span></li><li><i>03</i><span><b>功耗與尺寸：</b>GB10 晶片 TDP 140 W（含 CPU、GPU），電源供應器 240 W；是不同於機櫃級系統的整機尺度。</span></li><li><i>04</i><span><b>擴充方式：</b>依官方說明，可用 ConnectX 網路讓最多四台 DGX Spark 協作；需額外評估通訊與工作負載切分。</span></li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="bottlenecks">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">05 / Pain-point map</div><h2>瓶頸不只在晶片本身</h2></div><p>把可工程化處理的技術／基礎設施問題，與供應鏈／法規帶來的外部變數分開看。</p></div>
+        <div class="bottleneck-grid">
+          <article class="pain-card tech"><h3>技術 / 基礎設施瓶頸</h3><p class="sub">能規劃、量測、改善，但通常需要跨團隊協作</p>
+            <div class="pain-item"><b>供電與併網</b><p>高密度機櫃把負載推向資料中心與電網；變壓器、發電機、配電容量和併網時程，可能比 GPU 到貨更早卡住專案。Reuters 2026-09-02 報導提及部分市場的併網等待時間可達多年。</p></div>
+            <div class="pain-item"><b>冷卻與熱管理</b><p>機櫃功率越高，冷卻設計越不能後補；液冷管路、熱交換、漏液偵測、場地水電條件與維修程序都要同步驗證。Vera Rubin NVL72 官方參考架構採液冷。</p></div>
+            <div class="pain-item"><b>資料與互連</b><p>CPU 解碼與資料搬運跟不上 GPU，或跨 GPU／節點通訊壅塞時，增加 GPU 未必增加有效吞吐。要追蹤利用率、等待、I/O、通訊與尾延遲。</p></div>
+            <div class="pain-item"><b>軟體與營運</b><p>驅動／編譯器版本、核心最佳化、框架支援、調度、故障隔離與監控，直接影響可用性、效率和部署複雜度。</p></div>
+          </article>
+          <article class="pain-card market"><h3>供應鏈 / 法規變數</h3><p class="sub">不是單靠硬體工程就能消除，需要持續追蹤政策與交期</p>
+            <div class="pain-item"><b>供應限制</b><p>Reuters 2026-06-02 報導：NVIDIA 執行長稱已確保足以支持強勁成長的供應，同時仍表示供應受限；系統交付需連同 CPU、GPU 與其他組件看。</p></div>
+            <div class="pain-item"><b>中國出貨暫停</b><p>Reuters 2026-12-15 報導，NVIDIA 暫停向中國出貨若干符合美國出口規則的 AI 晶片；消息人士未說明暫停原因或持續時間，本文不推測原因。</p></div>
+            <div class="pain-item"><b>出口管制與市場准入</b><p>產品可售範圍、許可與合規狀態可能改變需求及供貨安排。規劃時需把市場別 SKU、政策更新與供應商通知視為版本化前提。</p></div>
+            <div class="pain-item"><b>能源設備交期</b><p>變壓器、電源與冷卻設備也有競爭與零組件短缺風險。Reuters 2026-11-10 引述 EIA 預測美國 2026、2027 用電需求將創新高，AI 資料中心是驅動因素之一。</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sources">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">06 / Sources & dates</div><h2>規格與市場訊號</h2></div><p>產品規格以 NVIDIA 官方資料為準；市場動態以 Reuters 報導為來源。點擊標題可開啟原始頁面。</p></div>
+        <div class="sources-box"><div class="source-list">
+          <div class="source-item"><a href="https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/" target="_blank" rel="noreferrer">NVIDIA — Vera Rubin NVL72 官方產品與規格頁</a><time>官方頁 · 2026-12 查閱</time></div>
+          <div class="source-item"><a href="https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/system-hardware" target="_blank" rel="noreferrer">NVIDIA Docs — Vera Rubin NVL72 System Hardware Reference Architecture</a><time>官方文件 · 2026-12 查閱</time></div>
+          <div class="source-item"><a href="https://www.nvidia.com/en-us/products/workstations/dgx-spark/" target="_blank" rel="noreferrer">NVIDIA — DGX Spark 官方產品與規格頁</a><time>官方頁 · 2026-12 查閱</time></div>
+          <div class="source-item"><a href="https://www.reuters.com/world/asia-pacific/nvidia-ceo-says-has-capacity-supply-robust-cpu-gpu-growth-2026-06-02/" target="_blank" rel="noreferrer">Reuters — NVIDIA says supply supports robust growth, while constraints remain</a><time>2026-06-02</time></div>
+          <div class="source-item"><a href="https://finance.yahoo.com/technology/ai/articles/exclusive-nvidia-halts-china-shipments-050918960.html" target="_blank" rel="noreferrer">Reuters — NVIDIA halts China shipments of several compliant AI chips</a><time>2026-12-15</time></div>
+          <div class="source-item"><a href="https://www.reuters.com/business/energy/us-power-demand-beat-record-highs-2026-2027-ai-use-surges-eia-says-2026-11-10/" target="_blank" rel="noreferrer">Reuters — US power demand to beat records in 2026 and 2027, EIA says</a><time>2026-11-10</time></div>
+          <div class="source-item"><a href="https://www.reuters.com/business/energy/not-just-nvidia-these-power-cooling-firms-are-riding-trillion-dollar-data-centre-2026-09-01/" target="_blank" rel="noreferrer">Reuters — Power and cooling firms face rising data-centre demand and bottlenecks</a><time>2026-09-01 · updated 09-02</time></div>
+          <div class="source-item"><a href="https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/" target="_blank" rel="noreferrer">產品圖像來源：NVIDIA Vera Rubin NVL72 官方頁；DGX Spark 圖像來源：NVIDIA DGX Spark 官方頁</a><time>局部裁切顯示</time></div>
+        </div><p class="source-note">市場報導為特定日期的新聞快照，供應與政策狀態會變動。NVIDIA 產品頁的效能數字為官方標示規格；DGX Spark 的 FP4 數值註明為 theoretical FP4 TOPS using sparsity feature。教學沙盒滑桿使用自訂示意比例，不代表上方產品的實際資源分配、功耗或效能。</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>SILICONOPS COMPUTE STUDIO · LOCAL PROJECT PREVIEW</span><span>Educational concept · No deployment · <a href="#top">BACK TO TOP ↑</a></span></footer>
+  <script>
+    const systems={
+      vera:{title:'NVIDIA Vera Rubin NVL72',sub:'整櫃級 AI 工廠建構單元',label:'RACK-SCALE / UP TO 227 kW TDP',img:'assets/vera-rubin-nvl72.jpg',alt:'NVIDIA Vera Rubin NVL72 官方產品圖',badge:'72 GPU / 36 CPU',caption:'Vera Rubin NVL72',source:'https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/',specs:[['72 + 36','Rubin GPU / Vera CPU'],['20.7 TB','HBM4 · 機櫃合計'],['1,400 TB/s','GPU 記憶體頻寬'],['216 TB/s','NVLink 頻寬'],['液冷','機櫃級散熱'],['227 kW','架構列最高 TDP']],foot:'<strong>平台還包含</strong> NVLink 6、ConnectX-9 SuperNIC、BlueField-4 DPU。官方規格與參考架構數字分別描述平台能力與機櫃設計。'},
+      spark:{title:'NVIDIA DGX Spark',sub:'本地 AI 開發與代理工作負載平台',label:'DESKTOP / GB10 TDP 140 W',img:'assets/dgx-spark.png',alt:'NVIDIA DGX Spark 官方產品圖',badge:'20-CORE ARM / BLACKWELL',caption:'DGX Spark',source:'https://www.nvidia.com/en-us/products/workstations/dgx-spark/',specs:[['20 核','Arm CPU'],['最高 128 GB','Coherent unified memory'],['273 GB/s','記憶體頻寬'],['最高 1 PFLOP','FP4 · 官方理論規格'],['140 W','GB10 TDP¹'],['240 W','電源供應器']],foot:'<strong>系統提示：</strong>DGX Spark 的 140 W 是 GB10 晶片 TDP（含 CPU 與 GPU），240 W 為電源供應器規格。¹ FP4 數值為官方標示 theoretical FP4 TOPS using sparsity feature。'}
+    };
+    const profiles={
+      training:{name:'模型訓練',cpu:25,gpu:75,desc:'訓練常以 GPU 密集運算為核心，CPU 仍負責資料載入、解碼、增強與工作排程。若 CPU 配置過低，資料管線可能供料不足；過高則可能排擠 GPU 資源。'},
+      inference:{name:'互動推論',cpu:40,gpu:60,desc:'互動推論要在併發、尾延遲、前後處理與 GPU 批次效率之間折衷。請用真實請求追蹤 CPU 等待、GPU 利用率與首 token / 尾延遲。'},
+      prep:{name:'資料前處理',cpu:70,gpu:30,desc:'解碼、清洗、tokenize、特徵轉換與 I/O 密集任務可能偏向 CPU；GPU 若沒有足夠可平行化的工作，增加 GPU 預算未必能改善端到端時間。'}
+    };
+    let selectedSystem='vera',selectedWorkload='training';
+    const $=s=>document.querySelector(s);
+    function renderSystem(){const x=systems[selectedSystem];$('#heroImage').src=x.img;$('#heroImage').alt=x.alt;$('#heroBadge').textContent=x.badge;$('#heroCaption').textContent=x.caption;$('#systemImage').src=x.img;$('#systemImage').alt=x.alt;$('#systemLabel').textContent=x.label;$('#systemTitle').textContent=x.title;$('#systemSub').textContent=x.sub;$('#systemSource').href=x.source;$('#specGrid').innerHTML=x.specs.map(s=>`<div class="spec"><b>${s[0]}</b><small>${s[1]}</small></div>`).join('');$('#systemFoot').innerHTML=x.foot;document.querySelectorAll('[data-system]').forEach(b=>{const active=b.dataset.system===selectedSystem;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active)})}
+    function renderLab(){const cpu=Number($('#cpuSlider').value),gpu=100-cpu,p=profiles[selectedWorkload],delta=cpu-p.cpu;$('#cpuOutput').textContent=cpu+'%';$('#cpuPct').textContent=cpu+'%';$('#gpuPct').textContent=gpu+'%';$('#shareText').textContent=`CPU ${cpu} / GPU ${gpu}`;$('#cpuBar').style.width=cpu+'%';$('#gpuBar').style.width=gpu+'%';$('#insightText').textContent=p.desc;let tag='BALANCE ZONE · TEACHING MODEL';if(delta<-20)tag='CPU STARVED RISK · TEACHING MODEL';else if(delta>20)tag='GPU BUDGET TRADE-OFF · TEACHING MODEL';$('#insightTag').textContent=tag}
+    document.querySelectorAll('[data-system]').forEach(b=>b.addEventListener('click',()=>{selectedSystem=b.dataset.system;renderSystem()}));document.querySelectorAll('[data-workload]').forEach(b=>b.addEventListener('click',()=>{selectedWorkload=b.dataset.workload;document.querySelectorAll('[data-workload]').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',active)});renderLab()}));$('#cpuSlider').addEventListener('input',renderLab);renderSystem();renderLab();
+  </script>
+</body>
+</html>
