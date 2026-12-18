@@ -1,6 +1,6 @@
 # SiliconOps — Compute Studio
 
-繁體中文的本地互動式展示頁，說明 CPU、GPU 與系統設計的取捨。頁面包含 NVIDIA Vera Rubin NVL72 與 DGX Spark 參考情境、CPU/GPU 資源優先度滑桿、工作負載切換，以及技術／基礎設施與供應鏈／法規痛點整理。
+繁體中文的互動式展示頁，說明 CPU、GPU 與系統設計的取捨。頁面包含 NVIDIA Vera Rubin NVL72 與 DGX Spark 參考情境、CPU/GPU 資源優先度滑桿、工作負載切換，以及技術／基礎設施與供應鏈／法規痛點整理。
 
 ## 本機預覽
 
@@ -28,4 +28,4 @@ python3 -m http.server 4173
 
 ## 素材與資料來源
 
-產品圖由 NVIDIA 官方產品頁的圖片搜尋結果取得，供本地展示預覽使用。規格來源為 NVIDIA Vera Rubin NVL72、DGX Spark 官方頁及 Vera Rubin NVL72 系統硬體參考架構；市場與基礎設施新聞來源為頁面所列 Reuters 文章。請以官方頁面及原始報導的最新版本為準。
+產品圖由 NVIDIA 官方產品頁的圖片搜尋結果取得，供教育展示使用。規格來源為 NVIDIA Vera Rubin NVL72、DGX Spark 官方頁及 Vera Rubin NVL72 系統硬體參考架構；市場與基礎設施新聞來源為頁面所列 Reuters 文章。請以官方頁面及原始報導的最新版本為準。
