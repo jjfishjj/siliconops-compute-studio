@@ -69,3 +69,9 @@
 .planner-layout>*{min-width:0}
 .planner-side,.planner-matrix-wrap,.planner-matrix{min-width:0;max-width:100%}
 .planner-matrix{overflow-x:auto}
+.planner-workloads{grid-template-columns:repeat(3,minmax(0,1fr))}
+.planner-scenario{min-height:84px}
+.planner-matrix table{min-width:680px}
+.planner-resource-foot span:last-child{text-align:right}
+.planner-gap{max-width:56%;white-space:normal;text-align:right;line-height:1.45}
+@media(max-width:620px){.planner-scenario{display:grid;grid-template-columns:1fr;gap:4px}.planner-scenario small{text-align:left}.planner-gap{max-width:54%}}
