@@ -62,7 +62,7 @@
 .planner-level[data-level="medium"] i{background:#8fbf5e}
 .planner-level[data-level="high"] i{background:#b5f36d}
 .planner-matrix-caption{color:#7f8e9a;font-size:8px;line-height:1.6;margin:8px 1px 0}
-@media(max-width:900px){.planner-layout{grid-template-columns:1fr}.planner-side{grid-template-columns:1fr 1fr;align-items:start}.planner-matrix-wrap{grid-column:1/-1}}
+@media(max-width:900px){.planner-layout{grid-template-columns:1fr}.planner-side{grid-template-columns:1fr;align-items:start}}
 @media(max-width:620px){.planner-section .section-head{align-items:flex-start}.planner-warning{display:block}.planner-warning b{display:block;margin-bottom:4px}.planner-panel{padding:15px}.planner-workloads{grid-template-columns:1fr}.planner-scenario{min-height:unset;display:flex;justify-content:space-between;align-items:center;gap:12px}.planner-scenario small{margin:0;text-align:right}.planner-context{align-items:flex-start;flex-direction:column}.planner-load{white-space:normal}.planner-resources{grid-template-columns:1fr}.planner-side{grid-template-columns:1fr}.planner-matrix-wrap{grid-column:auto}.planner-matrix{margin-left:-2px;margin-right:-2px}}
 
 /* Keep the wide comparison matrix scrollable inside the viewport on narrow screens. */
@@ -75,3 +75,4 @@
 .planner-resource-foot span:last-child{text-align:right}
 .planner-gap{max-width:56%;white-space:normal;text-align:right;line-height:1.45}
 @media(max-width:620px){.planner-scenario{display:grid;grid-template-columns:1fr;gap:4px}.planner-scenario small{text-align:left}.planner-gap{max-width:54%}}
+.planner-matrix-wrap{margin-top:24px}

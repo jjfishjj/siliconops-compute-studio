@@ -112,12 +112,12 @@
               <div class="planner-findings" id="plannerFindings"></div>
               <p class="planner-diagnosis-note">提示規則：若某資源的示意配置層級低於該情境的定性需求層級，就列為「值得檢查」。這是教學分類，不是實際瓶頸或效能預測；實務需以 profiler／tracing、模型、資料、拓樸及量測為準。</p>
             </article>
-            <div class="planner-matrix-wrap">
-              <div class="planner-panel-title"><div><span class="planner-kicker">COMPARE / WORKLOAD SHAPE</span><h3>六種情境的定性資源需求輪廓</h3></div></div>
-              <div class="planner-matrix"><table><thead><tr><th scope="col">情境</th><th scope="col">CPU</th><th scope="col">GPU</th><th scope="col">記憶體</th><th scope="col">互連／網路</th><th scope="col">儲存／I/O</th></tr></thead><tbody id="plannerMatrixBody"></tbody></table></div>
-              <p class="planner-matrix-caption">相對低／中／高是定性教學輪廓，不是性能數據或硬體配置。RAG、微調與視覺工作負載會隨自管／託管服務、模型、資料、批次及拓樸改變。</p>
-            </div>
           </div>
+        </div>
+        <div class="planner-matrix-wrap">
+          <div class="planner-panel-title"><div><span class="planner-kicker">COMPARE / WORKLOAD SHAPE</span><h3>六種情境的定性資源需求輪廓</h3></div></div>
+          <div class="planner-matrix"><table><thead><tr><th scope="col">情境</th><th scope="col">CPU</th><th scope="col">GPU</th><th scope="col">記憶體</th><th scope="col">互連／網路</th><th scope="col">儲存／I/O</th></tr></thead><tbody id="plannerMatrixBody"></tbody></table></div>
+          <p class="planner-matrix-caption">相對低／中／高是定性教學輪廓，不是性能數據或硬體配置。RAG、微調與視覺工作負載會隨自管／託管服務、模型、資料、批次及拓樸改變。</p>
         </div>
       </div>
     </section>
