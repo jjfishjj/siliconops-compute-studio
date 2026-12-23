@@ -13,12 +13,13 @@
     @media(max-width:620px){.wrap{padding:0 17px}.site-header{height:64px}.nav-links{display:none}.hero{padding:50px 0 33px}.hero h1{font-size:39px}.hero-copy{font-size:13px}.hero-meta{gap:12px;font-size:9px}.hero-art{min-height:230px}.section{padding:50px 0}.system-card figure{height:230px}.spec-grid{grid-template-columns:repeat(2,1fr)}.lab{padding:18px}.why-grid,.build-row,.bottleneck-grid,.source-list{grid-template-columns:1fr}.criteria-card{min-height:unset}.pain-item{grid-template-columns:95px 1fr}.footer{flex-direction:column}.source-item time{font-size:8px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
   </style>
+  <link rel="stylesheet" href="workload-planner.css">
 </head>
 <body>
   <header class="site-header">
     <div class="wrap nav">
       <a class="brand" href="#top" aria-label="SiliconOps Compute Studio 首頁"><span class="brand-mark">S</span><span class="brand-name">SILICONOPS<small>COMPUTE STUDIO</small></span></a>
-      <nav class="nav-links" aria-label="主要導覽"><a href="#systems">系統</a><a href="#lab">資源配置</a><a href="#bottlenecks">痛點地圖</a><a href="#sources">資料來源</a></nav>
+      <nav class="nav-links" aria-label="主要導覽"><a href="#systems">系統</a><a href="#planner">算力規劃</a><a href="#lab">資源配置</a><a href="#bottlenecks">痛點地圖</a><a href="#sources">資料來源</a></nav>
       <span class="local-tag">COMPUTE STUDIO · 2026</span>
     </div>
   </header>
@@ -73,9 +74,53 @@
       </div>
     </section>
 
+    <section class="section planner-section" id="planner">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">03 / Workload resource planner</div><h2>換一種工作，資源短板也會改變</h2></div><p>用同一套教學指數比較 AI 訓練、LLM 推論與 CPU 密集型資料處理；調整 CPU、GPU、記憶體及互連／I/O，觀察值得檢查的瓶頸。</p></div>
+        <div class="planner-warning"><b>TEACHING HEURISTIC · NOT A PERFORMANCE SIMULATOR</b><span>以下 0–100 為各資源軸各自的教學示意指數，不共用單位、不對應真實硬體規格或部署配置。情境起始值和缺口門檻均為示意，不是基準測試、效能預測或採購建議。</span></div>
+        <div class="planner-layout">
+          <article class="planner-panel planner-controls">
+            <div class="planner-panel-title"><div><span class="planner-kicker">STEP 01 / WORKLOAD</span><h3>選擇工作負載情境</h3></div><span class="smallcaps">3 PROFILES</span></div>
+            <div class="planner-workloads" role="group" aria-label="選擇算力規劃工作負載">
+              <button class="planner-scenario is-selected" type="button" data-planner-scenario="training" aria-pressed="true"><strong>AI 模型訓練</strong><small>GPU 運算 · 多卡同步</small></button>
+              <button class="planner-scenario" type="button" data-planner-scenario="inference" aria-pressed="false"><strong>LLM 互動推論</strong><small>Prefill / decode · KV cache</small></button>
+              <button class="planner-scenario" type="button" data-planner-scenario="data" aria-pressed="false"><strong>CPU 密集型資料處理</strong><small>ETL · 解碼 · 特徵工程</small></button>
+            </div>
+            <div class="planner-context">
+              <div><h4 id="plannerCurrentScenario">AI 模型訓練</h4><p id="plannerScenarioSummary"></p></div>
+              <button class="planner-load" type="button" id="plannerLoadPreset">載入此情境示意起始值</button>
+            </div>
+            <div class="planner-panel-title"><div><span class="planner-kicker">STEP 02 / RESOURCE MIX</span><h3>調整配置指數</h3></div><span class="smallcaps">0–100 / PER AXIS</span></div>
+            <div class="planner-resources">
+              <div class="planner-resource"><div class="planner-resource-head"><label for="planner-cpu">CPU 核心／執行緒</label><output id="planner-cpu-value" for="planner-cpu">58</output></div><div class="planner-track" aria-hidden="true"><span class="planner-fill" id="planner-cpu-fill"></span><i class="planner-marker" id="planner-cpu-marker"></i></div><input class="planner-slider" id="planner-cpu" data-planner-resource="cpu" type="range" min="0" max="100" step="1" value="58" aria-label="CPU 示意配置指數"><div class="planner-resource-foot"><span>示意配置指數</span><span id="planner-cpu-target">情境起始值 58</span></div></div>
+              <div class="planner-resource"><div class="planner-resource-head"><label for="planner-gpu">GPU 平行運算</label><output id="planner-gpu-value" for="planner-gpu">88</output></div><div class="planner-track" aria-hidden="true"><span class="planner-fill" id="planner-gpu-fill"></span><i class="planner-marker" id="planner-gpu-marker"></i></div><input class="planner-slider" id="planner-gpu" data-planner-resource="gpu" type="range" min="0" max="100" step="1" value="88" aria-label="GPU 示意配置指數"><div class="planner-resource-foot"><span>示意配置指數</span><span id="planner-gpu-target">情境起始值 88</span></div></div>
+              <div class="planner-resource"><div class="planner-resource-head"><label for="planner-memory">記憶體容量／頻寬</label><output id="planner-memory-value" for="planner-memory">76</output></div><div class="planner-track" aria-hidden="true"><span class="planner-fill" id="planner-memory-fill"></span><i class="planner-marker" id="planner-memory-marker"></i></div><input class="planner-slider" id="planner-memory" data-planner-resource="memory" type="range" min="0" max="100" step="1" value="76" aria-label="記憶體示意配置指數"><div class="planner-resource-foot"><span>示意配置指數</span><span id="planner-memory-target">情境起始值 76</span></div></div>
+              <div class="planner-resource"><div class="planner-resource-head"><label for="planner-interconnect">互連／I/O 路徑</label><output id="planner-interconnect-value" for="planner-interconnect">78</output></div><div class="planner-track" aria-hidden="true"><span class="planner-fill" id="planner-interconnect-fill"></span><i class="planner-marker" id="planner-interconnect-marker"></i></div><input class="planner-slider" id="planner-interconnect" data-planner-resource="interconnect" type="range" min="0" max="100" step="1" value="78" aria-label="互連與 I/O 示意配置指數"><div class="planner-resource-foot"><span>示意配置指數</span><span id="planner-interconnect-target">情境起始值 78</span></div></div>
+            </div>
+            <p class="planner-explain">亮色條為你設定的示意配置；白色刻線是所選情境的示意起始值。各軸不代表相同物理單位，也不應相加。選擇另一情境會保留目前值，方便觀察同一份配置如何改變缺口提示。</p>
+          </article>
+          <div class="planner-side">
+            <article class="planner-panel planner-diagnosis" id="plannerDiagnosis" aria-live="polite">
+              <div class="planner-panel-title"><div><span class="planner-kicker">STEP 03 / BOTTLENECK LENS</span><h3>配置檢視</h3></div></div>
+              <span class="planner-state" id="plannerState">POTENTIAL LIMITER · TEACHING HEURISTIC</span>
+              <h3 id="plannerDiagnosisTitle">分析中</h3>
+              <p id="plannerDiagnosisSummary"></p>
+              <div class="planner-findings" id="plannerFindings"></div>
+              <p class="planner-diagnosis-note">提示規則：單一資源的示意配置指數比該情境示意起始值低 15 點以上時，列為「值得檢查」面向。這是解說用規則，不代表實際系統瓶頸；真實判斷需以 profiler／tracing、模型大小、批次、拓樸與量測為準。</p>
+            </article>
+            <div class="planner-matrix-wrap">
+              <div class="planner-panel-title"><div><span class="planner-kicker">COMPARE / WORKLOAD SHAPE</span><h3>三種情境的資源需求輪廓</h3></div></div>
+              <div class="planner-matrix"><table><thead><tr><th scope="col">情境</th><th scope="col">CPU</th><th scope="col">GPU</th><th scope="col">記憶體</th><th scope="col">互連／I/O</th></tr></thead><tbody id="plannerMatrixBody"></tbody></table></div>
+              <p class="planner-matrix-caption">相對低／中／高為定性教學輪廓，非量化性能數據。實際需求會隨模型、資料、批次、並行策略和系統拓樸改變。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="good-chip">
       <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">03 / What makes a good chip?</div><h2>好晶片，先問「好在哪個工作」</h2></div><p>同一顆處理器可以在一種任務很強、在另一種任務卻被記憶體、資料搬運或軟體拖住。</p></div>
+        <div class="section-head"><div><div class="eyebrow">04 / What makes a good chip?</div><h2>好晶片，先問「好在哪個工作」</h2></div><p>同一顆處理器可以在一種任務很強、在另一種任務卻被記憶體、資料搬運或軟體拖住。</p></div>
         <div class="why-grid">
           <article class="criteria-card"><span class="card-num">01 — THROUGHPUT</span><h3>吞吐量：總量與效率</h3><p>訓練關心 tokens/s、samples/s 與叢集擴展效率；推論還要看每瓦 tokens、批次大小與服務成本。峰值運算量不等於持續吞吐。</p><div class="mini"><span class="pill">Sustained work</span><span class="pill">Utilization</span></div></article>
           <article class="criteria-card"><span class="card-num">02 — LATENCY</span><h3>延遲：回應要多快</h3><p>互動式推論重視首 token、尾延遲與併發；小批次任務可能更受 CPU 排程、記憶體存取或網路往返影響。</p><div class="mini"><span class="pill">TTFT</span><span class="pill">P95 / P99</span></div></article>
@@ -89,7 +134,7 @@
 
     <section class="section" id="build">
       <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">04 / System assembly</div><h2>兩種建構方式，兩種工程問題</h2></div><p>把處理器看成系統的一部分：板級與機櫃設計，必須同時處理電源、冷卻、網路、儲存、韌體與維運。</p></div>
+        <div class="section-head"><div><div class="eyebrow">05 / System assembly</div><h2>兩種建構方式，兩種工程問題</h2></div><p>把處理器看成系統的一部分：板級與機櫃設計，必須同時處理電源、冷卻、網路、儲存、韌體與維運。</p></div>
         <div class="build-row">
           <article class="build-card"><div class="build-head"><h3>Vera Rubin NVL72｜機櫃級</h3><span>72 GPU + 36 CPU</span></div><p>從計算托盤一路擴大到 rack-scale fabric，是 AI 工廠的高密度建構情境。</p><ul class="build-list"><li><i>01</i><span><b>運算底座：</b>36 顆 Vera CPU 與 72 顆 Rubin GPU 組成 NVL72；GPU 間透過 NVLink 6 全櫃互連。</span></li><li><i>02</i><span><b>資料通道：</b>ConnectX-9 SuperNIC、BlueField-4 DPU、交換器與儲存路徑要按工作負載一起規劃。</span></li><li><i>03</i><span><b>機電設施：</b>液冷；參考架構列機櫃最高 227 kW TDP。供電、配電、散熱與服務空間是建置前置條件。</span></li><li><i>04</i><span><b>軟體整合：</b>映像檔、驅動、編排、監控、韌性與 OEM 維運流程，決定整櫃能否穩定交付。</span></li></ul></article>
           <article class="build-card"><div class="build-head"><h3>DGX Spark｜桌面級</h3><span>GB10 / PERSONAL AI</span></div><p>單機整合型平台，適合在桌面上做本地 AI 開發、原型驗證與代理工作負載。</p><ul class="build-list"><li><i>01</i><span><b>運算底座：</b>GB10 Grace Blackwell Superchip，20 核 Arm CPU 與 Blackwell GPU。</span></li><li><i>02</i><span><b>共享記憶體：</b>最高 128 GB coherent unified memory、273 GB/s 頻寬；官方標示最高 1 PFLOP FP4。</span></li><li><i>03</i><span><b>功耗與尺寸：</b>GB10 晶片 TDP 140 W（含 CPU、GPU），電源供應器 240 W；是不同於機櫃級系統的整機尺度。</span></li><li><i>04</i><span><b>擴充方式：</b>依官方說明，可用 ConnectX 網路讓最多四台 DGX Spark 協作；需額外評估通訊與工作負載切分。</span></li></ul></article>
@@ -99,7 +144,7 @@
 
     <section class="section" id="bottlenecks">
       <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">05 / Pain-point map</div><h2>瓶頸不只在晶片本身</h2></div><p>把可工程化處理的技術／基礎設施問題，與供應鏈／法規帶來的外部變數分開看。</p></div>
+        <div class="section-head"><div><div class="eyebrow">06 / Pain-point map</div><h2>瓶頸不只在晶片本身</h2></div><p>把可工程化處理的技術／基礎設施問題，與供應鏈／法規帶來的外部變數分開看。</p></div>
         <div class="bottleneck-grid">
           <article class="pain-card tech"><h3>技術 / 基礎設施瓶頸</h3><p class="sub">能規劃、量測、改善，但通常需要跨團隊協作</p>
             <div class="pain-item"><b>供電與併網</b><p>高密度機櫃把負載推向資料中心與電網；變壓器、發電機、配電容量和併網時程，可能比 GPU 到貨更早卡住專案。Reuters 2026-09-02 報導提及部分市場的併網等待時間可達多年。</p></div>
@@ -119,7 +164,7 @@
 
     <section class="section" id="sources">
       <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">06 / Sources & dates</div><h2>規格與市場訊號</h2></div><p>產品規格以 NVIDIA 官方資料為準；市場動態以 Reuters 報導為來源。點擊標題可開啟原始頁面。</p></div>
+        <div class="section-head"><div><div class="eyebrow">07 / Sources & dates</div><h2>規格與市場訊號</h2></div><p>產品規格以 NVIDIA 官方資料為準；市場動態以 Reuters 報導為來源。點擊標題可開啟原始頁面。</p></div>
         <div class="sources-box"><div class="source-list">
           <div class="source-item"><a href="https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/" target="_blank" rel="noreferrer">NVIDIA — Vera Rubin NVL72 官方產品與規格頁</a><time>官方頁 · 2026-12 查閱</time></div>
           <div class="source-item"><a href="https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/system-hardware" target="_blank" rel="noreferrer">NVIDIA Docs — Vera Rubin NVL72 System Hardware Reference Architecture</a><time>官方文件 · 2026-12 查閱</time></div>
@@ -150,5 +195,6 @@
     function renderLab(){const cpu=Number($('#cpuSlider').value),gpu=100-cpu,p=profiles[selectedWorkload],delta=cpu-p.cpu;$('#cpuOutput').textContent=cpu+'%';$('#cpuPct').textContent=cpu+'%';$('#gpuPct').textContent=gpu+'%';$('#shareText').textContent=`CPU ${cpu} / GPU ${gpu}`;$('#cpuBar').style.width=cpu+'%';$('#gpuBar').style.width=gpu+'%';$('#insightText').textContent=p.desc;let tag='BALANCE ZONE · TEACHING MODEL';if(delta<-20)tag='CPU STARVED RISK · TEACHING MODEL';else if(delta>20)tag='GPU BUDGET TRADE-OFF · TEACHING MODEL';$('#insightTag').textContent=tag}
     document.querySelectorAll('[data-system]').forEach(b=>b.addEventListener('click',()=>{selectedSystem=b.dataset.system;renderSystem()}));document.querySelectorAll('[data-workload]').forEach(b=>b.addEventListener('click',()=>{selectedWorkload=b.dataset.workload;document.querySelectorAll('[data-workload]').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',active)});renderLab()}));$('#cpuSlider').addEventListener('input',renderLab);renderSystem();renderLab();
   </script>
+  <script src="workload-planner.js"></script>
 </body>
 </html>
